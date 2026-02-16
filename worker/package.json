@@ -1,0 +1,30 @@
+{
+  "name": "@wiki-chatbot/worker",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.30.0",
+    "ioredis": "^5.4.0",
+    "pdf-parse": "^1.1.1",
+    "tiktoken": "^1.0.0",
+    "openai": "^4.80.0",
+    "drizzle-orm": "^0.38.0",
+    "postgres": "^3.4.0",
+    "dotenv": "^16.4.0",
+    "marked": "^15.0.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "@wiki-chatbot/backend": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@types/pdf-parse": "^1.1.0",
+    "tsx": "^4.19.0"
+  }
+}

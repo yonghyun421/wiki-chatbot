@@ -1,0 +1,85 @@
+# Supabase 로컬 개발 환경 설정
+# 이 파일은 Supabase CLI로 로컬 개발 환경을 구성할 때 사용됩니다.
+
+# 프로젝트 ID (로컬 개발용)
+project_id = "wiki-chatbot-local"
+
+[api]
+# API 서버 포트
+port = 54321
+# API 서버가 외부 요청을 허용할지 여부
+enabled = true
+# 최대 행 수 제한
+max_rows = 1000
+
+[db]
+# PostgreSQL 데이터베이스 포트
+port = 54322
+# Shadow 데이터베이스 포트 (마이그레이션 테스트용)
+shadow_port = 54320
+# 메이저 버전
+major_version = 15
+
+[db.pooler]
+# PgBouncer 연결 풀러 설정
+enabled = true
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[realtime]
+# Realtime 서버 포트
+enabled = true
+port = 54323
+
+[studio]
+# Supabase Studio (웹 UI) 포트
+enabled = true
+port = 54324
+# API URL
+api_url = "http://localhost"
+
+[inbucket]
+# 이메일 테스트용 Inbucket 포트
+enabled = true
+port = 54325
+smtp_port = 54326
+pop3_port = 54327
+
+[storage]
+# Storage API 포트
+enabled = true
+port = 54328
+file_size_limit = "50MiB"
+
+[auth]
+# Auth 설정
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+# 이메일 인증 설정
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# 외부 OAuth 프로바이더 설정 (필요 시 활성화)
+[auth.external.google]
+enabled = false
+client_id = ""
+secret = ""
+redirect_uri = "http://localhost:54321/auth/v1/callback"
+
+# Edge Functions 설정
+[edge_runtime]
+enabled = false
+port = 54330
+
+# Analytics 설정
+[analytics]
+enabled = false
+port = 54327

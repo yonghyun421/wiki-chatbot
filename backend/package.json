@@ -1,0 +1,36 @@
+{
+  "name": "@wiki-chatbot/backend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./services/*": "./src/services/*.ts",
+    "./db": "./src/db/index.ts",
+    "./db/schema": "./src/db/schema.ts",
+    "./utils/*": "./src/utils/*.ts",
+    "./worker/*": "./src/worker/*.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.38.0",
+    "openai": "^4.80.0",
+    "pgvector": "^0.2.0",
+    "@neondatabase/serverless": "^0.10.0",
+    "postgres": "^3.4.0",
+    "bullmq": "^5.30.0",
+    "ioredis": "^5.4.0",
+    "zod": "^3.24.0",
+    "pdf-parse": "^1.1.1",
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.0",
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@types/pdf-parse": "^1.1.0"
+  }
+}
